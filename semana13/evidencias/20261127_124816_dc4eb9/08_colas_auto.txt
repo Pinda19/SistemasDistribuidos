@@ -1,0 +1,9 @@
+﻿
+
+Ready     : 0
+Unacked   : 0
+Consumers : 2
+
+
+
+

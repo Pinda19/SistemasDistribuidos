@@ -1,0 +1,16 @@
+﻿procesador-1  | [15:54:10] [c17959] esperando en 'operaciones', prefetch=1, auto_ack=False
+procesador-2  | [15:54:10] [a57ff8] esperando en 'operaciones', prefetch=1, auto_ack=False
+procesador-1  | [15:54:12] [c17959] recibido id=1 uid=20261127_124816_dc4eb9_dedup:1 op=PUBLICAR_AUTO
+procesador-1  | [15:54:12] [c17959] procesando id=1 uid=20261127_124816_dc4eb9_dedup:1
+procesador-1  | [15:54:13] [c17959] terminado id=1 uid=20261127_124816_dc4eb9_dedup:1 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 41}}
+procesador-2  | [15:54:15] [a57ff8] recibido id=1 uid=20261127_124816_dc4eb9_dedup:1 op=PUBLICAR_AUTO
+procesador-2  | [15:54:15] [a57ff8] procesando id=1 uid=20261127_124816_dc4eb9_dedup:1
+procesador-1  | [15:54:21] [c17959] recibido id=1 uid=20261127_124816_dc4eb9_validacion:1 op=VALIDAR_REVISION
+procesador-1  | [15:54:21] [c17959] procesando id=1 uid=20261127_124816_dc4eb9_validacion:1
+procesador-1  | [15:54:22] [c17959] terminado id=1 uid=20261127_124816_dc4eb9_validacion:1 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'revision': 41, 'valido': True, 'mensaje': 'deduplicacion'}}
+procesador-1  | [15:54:25] [c17959] descartado mensaje venenoso: operacion o cantidad de argumentos invalida
+procesador-2  | [15:54:16] [a57ff8] terminado id=1 uid=20261127_124816_dc4eb9_dedup:1 -> {'duplicado': True, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 41}}
+procesador-2  | [15:54:21] [a57ff8] recibido id=2 uid=20261127_124816_dc4eb9_validacion:2 op=VALIDAR_REVISION
+procesador-2  | [15:54:21] [a57ff8] procesando id=2 uid=20261127_124816_dc4eb9_validacion:2
+procesador-2  | [15:54:22] [a57ff8] terminado id=2 uid=20261127_124816_dc4eb9_validacion:2 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'revision': 41, 'valido': True, 'mensaje': 'deduplicacion'}}
+

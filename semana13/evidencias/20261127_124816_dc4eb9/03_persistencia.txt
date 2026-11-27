@@ -1,0 +1,63 @@
+﻿procesador-1  | [15:49:03] [396d06] esperando en 'operaciones', prefetch=1, auto_ack=False
+procesador-1  | [15:49:19] [396d06] esperando en 'operaciones', prefetch=1, auto_ack=False
+procesador-1  | [15:49:19] [396d06] recibido id=1 uid=20261127_124816_dc4eb9_persist:1 op=PUBLICAR_AUTO
+procesador-1  | [15:49:19] [396d06] procesando id=1 uid=20261127_124816_dc4eb9_persist:1
+procesador-1  | [15:49:21] [396d06] terminado id=1 uid=20261127_124816_dc4eb9_persist:1 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 1}}
+procesador-1  | [15:49:21] [396d06] recibido id=2 uid=20261127_124816_dc4eb9_persist:2 op=PUBLICAR_AUTO
+procesador-1  | [15:49:21] [396d06] procesando id=2 uid=20261127_124816_dc4eb9_persist:2
+procesador-1  | [15:49:23] [396d06] terminado id=2 uid=20261127_124816_dc4eb9_persist:2 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 2}}
+procesador-1  | [15:49:23] [396d06] recibido id=3 uid=20261127_124816_dc4eb9_persist:3 op=PUBLICAR_AUTO
+procesador-1  | [15:49:23] [396d06] procesando id=3 uid=20261127_124816_dc4eb9_persist:3
+procesador-1  | [15:49:25] [396d06] terminado id=3 uid=20261127_124816_dc4eb9_persist:3 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 3}}
+procesador-1  | [15:49:25] [396d06] recibido id=4 uid=20261127_124816_dc4eb9_persist:4 op=PUBLICAR_AUTO
+procesador-1  | [15:49:25] [396d06] procesando id=4 uid=20261127_124816_dc4eb9_persist:4
+procesador-1  | [15:49:27] [396d06] terminado id=4 uid=20261127_124816_dc4eb9_persist:4 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 4}}
+procesador-1  | [15:49:27] [396d06] recibido id=5 uid=20261127_124816_dc4eb9_persist:5 op=PUBLICAR_AUTO
+procesador-1  | [15:49:27] [396d06] procesando id=5 uid=20261127_124816_dc4eb9_persist:5
+procesador-1  | [15:49:29] [396d06] terminado id=5 uid=20261127_124816_dc4eb9_persist:5 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 5}}
+procesador-1  | [15:49:29] [396d06] recibido id=6 uid=20261127_124816_dc4eb9_persist:6 op=PUBLICAR_AUTO
+procesador-1  | [15:49:29] [396d06] procesando id=6 uid=20261127_124816_dc4eb9_persist:6
+procesador-1  | [15:49:31] [396d06] terminado id=6 uid=20261127_124816_dc4eb9_persist:6 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 6}}
+procesador-1  | [15:49:31] [396d06] recibido id=7 uid=20261127_124816_dc4eb9_persist:7 op=PUBLICAR_AUTO
+procesador-1  | [15:49:31] [396d06] procesando id=7 uid=20261127_124816_dc4eb9_persist:7
+procesador-1  | [15:49:33] [396d06] terminado id=7 uid=20261127_124816_dc4eb9_persist:7 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 7}}
+procesador-1  | [15:49:33] [396d06] recibido id=8 uid=20261127_124816_dc4eb9_persist:8 op=PUBLICAR_AUTO
+procesador-1  | [15:49:33] [396d06] procesando id=8 uid=20261127_124816_dc4eb9_persist:8
+procesador-1  | [15:49:35] [396d06] terminado id=8 uid=20261127_124816_dc4eb9_persist:8 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 8}}
+procesador-1  | [15:49:35] [396d06] recibido id=9 uid=20261127_124816_dc4eb9_persist:9 op=PUBLICAR_AUTO
+procesador-1  | [15:49:35] [396d06] procesando id=9 uid=20261127_124816_dc4eb9_persist:9
+procesador-1  | [15:49:37] [396d06] terminado id=9 uid=20261127_124816_dc4eb9_persist:9 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 9}}
+procesador-1  | [15:49:37] [396d06] recibido id=10 uid=20261127_124816_dc4eb9_persist:10 op=PUBLICAR_AUTO
+procesador-1  | [15:49:37] [396d06] procesando id=10 uid=20261127_124816_dc4eb9_persist:10
+procesador-1  | [15:49:39] [396d06] terminado id=10 uid=20261127_124816_dc4eb9_persist:10 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 10}}
+procesador-1  | [15:49:39] [396d06] recibido id=11 uid=20261127_124816_dc4eb9_persist:11 op=PUBLICAR_AUTO
+procesador-1  | [15:49:39] [396d06] procesando id=11 uid=20261127_124816_dc4eb9_persist:11
+procesador-1  | [15:49:41] [396d06] terminado id=11 uid=20261127_124816_dc4eb9_persist:11 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 11}}
+procesador-1  | [15:49:41] [396d06] recibido id=12 uid=20261127_124816_dc4eb9_persist:12 op=PUBLICAR_AUTO
+procesador-1  | [15:49:41] [396d06] procesando id=12 uid=20261127_124816_dc4eb9_persist:12
+procesador-1  | [15:49:43] [396d06] terminado id=12 uid=20261127_124816_dc4eb9_persist:12 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 12}}
+procesador-1  | [15:49:43] [396d06] recibido id=13 uid=20261127_124816_dc4eb9_persist:13 op=PUBLICAR_AUTO
+procesador-1  | [15:49:43] [396d06] procesando id=13 uid=20261127_124816_dc4eb9_persist:13
+procesador-1  | [15:49:45] [396d06] terminado id=13 uid=20261127_124816_dc4eb9_persist:13 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 13}}
+procesador-1  | [15:49:45] [396d06] recibido id=14 uid=20261127_124816_dc4eb9_persist:14 op=PUBLICAR_AUTO
+procesador-1  | [15:49:45] [396d06] procesando id=14 uid=20261127_124816_dc4eb9_persist:14
+procesador-1  | [15:49:47] [396d06] terminado id=14 uid=20261127_124816_dc4eb9_persist:14 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 14}}
+procesador-1  | [15:49:47] [396d06] recibido id=15 uid=20261127_124816_dc4eb9_persist:15 op=PUBLICAR_AUTO
+procesador-1  | [15:49:47] [396d06] procesando id=15 uid=20261127_124816_dc4eb9_persist:15
+procesador-1  | [15:49:49] [396d06] terminado id=15 uid=20261127_124816_dc4eb9_persist:15 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 15}}
+procesador-1  | [15:49:49] [396d06] recibido id=16 uid=20261127_124816_dc4eb9_persist:16 op=PUBLICAR_AUTO
+procesador-1  | [15:49:49] [396d06] procesando id=16 uid=20261127_124816_dc4eb9_persist:16
+procesador-1  | [15:49:51] [396d06] terminado id=16 uid=20261127_124816_dc4eb9_persist:16 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 16}}
+procesador-1  | [15:49:51] [396d06] recibido id=17 uid=20261127_124816_dc4eb9_persist:17 op=PUBLICAR_AUTO
+procesador-1  | [15:49:51] [396d06] procesando id=17 uid=20261127_124816_dc4eb9_persist:17
+procesador-1  | [15:49:53] [396d06] terminado id=17 uid=20261127_124816_dc4eb9_persist:17 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 17}}
+procesador-1  | [15:49:53] [396d06] recibido id=18 uid=20261127_124816_dc4eb9_persist:18 op=PUBLICAR_AUTO
+procesador-1  | [15:49:53] [396d06] procesando id=18 uid=20261127_124816_dc4eb9_persist:18
+procesador-1  | [15:49:55] [396d06] terminado id=18 uid=20261127_124816_dc4eb9_persist:18 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 18}}
+procesador-1  | [15:49:55] [396d06] recibido id=19 uid=20261127_124816_dc4eb9_persist:19 op=PUBLICAR_AUTO
+procesador-1  | [15:49:55] [396d06] procesando id=19 uid=20261127_124816_dc4eb9_persist:19
+procesador-1  | [15:49:57] [396d06] terminado id=19 uid=20261127_124816_dc4eb9_persist:19 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 19}}
+procesador-1  | [15:49:57] [396d06] recibido id=20 uid=20261127_124816_dc4eb9_persist:20 op=PUBLICAR_AUTO
+procesador-1  | [15:49:57] [396d06] procesando id=20 uid=20261127_124816_dc4eb9_persist:20
+procesador-1  | [15:49:59] [396d06] terminado id=20 uid=20261127_124816_dc4eb9_persist:20 -> {'duplicado': False, 'resultado': {'repositorio': 'proyecto', 'rama': 'lab13_20261127_124816_dc4eb9', 'head': 20}}
+

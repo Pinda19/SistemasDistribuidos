@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" font-family="Calibri, Arial" font-size="13">
+<rect width="640" height="420" fill="white"/>
+<text x="320.0" y="28" text-anchor="middle" font-size="17" font-weight="bold">Speedup medido frente al ideal</text>
+<line x1="60" y1="360" x2="580" y2="360" stroke="#333"/>
+<line x1="60" y1="360" x2="60" y2="60" stroke="#333"/>
+<text x="320.0" y="402" text-anchor="middle">workers (p)</text>
+<text x="18" y="210.0" text-anchor="middle" transform="rotate(-90 18 210.0)">speedup S(p)</text>
+<line x1="60.0" y1="360" x2="60.0" y2="365" stroke="#333"/>
+<text x="60.0" y="380" text-anchor="middle">1</text>
+<line x1="233.33333333333331" y1="360" x2="233.33333333333331" y2="365" stroke="#333"/>
+<text x="233.33333333333331" y="380" text-anchor="middle">2</text>
+<line x1="406.66666666666663" y1="360" x2="406.66666666666663" y2="365" stroke="#333"/>
+<text x="406.66666666666663" y="380" text-anchor="middle">3</text>
+<line x1="580.0" y1="360" x2="580.0" y2="365" stroke="#333"/>
+<text x="580.0" y="380" text-anchor="middle">4</text>
+<line x1="55" y1="360.0" x2="580" y2="360.0" stroke="#e5e5e5"/>
+<text x="50" y="364.0" text-anchor="end">0</text>
+<line x1="55" y1="288.57142857142856" x2="580" y2="288.57142857142856" stroke="#e5e5e5"/>
+<text x="50" y="292.57142857142856" text-anchor="end">1</text>
+<line x1="55" y1="217.14285714285714" x2="580" y2="217.14285714285714" stroke="#e5e5e5"/>
+<text x="50" y="221.14285714285714" text-anchor="end">2</text>
+<line x1="55" y1="145.71428571428572" x2="580" y2="145.71428571428572" stroke="#e5e5e5"/>
+<text x="50" y="149.71428571428572" text-anchor="end">3</text>
+<line x1="55" y1="74.28571428571428" x2="580" y2="74.28571428571428" stroke="#e5e5e5"/>
+<text x="50" y="78.28571428571428" text-anchor="end">4</text>
+<line x1="60.0" y1="288.57142857142856" x2="580.0" y2="74.28571428571428" stroke="#999" stroke-dasharray="6 4" stroke-width="2"/>
+<text x="574.0" y="66.28571428571428" text-anchor="end" fill="#777">ideal S = p</text>
+<polyline points="60.0,288.57142857142856 233.33333333333331,225.03554641285004 406.66666666666663,230.309107296489 580.0,183.88571057682503" fill="none" stroke="#C1272D" stroke-width="3"/>
+<circle cx="60.0" cy="288.57142857142856" r="5" fill="#C1272D"/>
+<text x="68.0" y="304.57142857142856" fill="#C1272D">1.00</text>
+<circle cx="233.33333333333331" cy="225.03554641285004" r="5" fill="#C1272D"/>
+<text x="241.33333333333331" y="241.03554641285004" fill="#C1272D">1.89</text>
+<circle cx="406.66666666666663" cy="230.309107296489" r="5" fill="#C1272D"/>
+<text x="414.66666666666663" y="246.309107296489" fill="#C1272D">1.82</text>
+<circle cx="580.0" cy="183.88571057682503" r="5" fill="#C1272D"/>
+<text x="588.0" y="199.88571057682503" fill="#C1272D">2.47</text>
+</svg>
