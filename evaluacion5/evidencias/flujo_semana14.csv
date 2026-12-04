@@ -1,0 +1,4 @@
+fecha,escenario,frescura_ms,recibidas,perdidas,desorden,lat_media_ms,lat_p95_ms,lat_max_ms,jitter_final_ms,jitter_max_ms
+2026-12-04 14:40:42,base,0,600,0,0,1.6,2.2,5.5,0.4,0.8
+2026-12-04 14:41:25,pausa,0,600,0,0,471.4,3824.1,5257.1,0.4,329.0
+2026-12-04 14:43:02,pausa_frescura,500,506,94,0,17.0,2.1,5228.8,0.3,603.5

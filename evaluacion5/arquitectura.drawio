@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="reposync-ev5" name="Arquitectura Evaluación 5">
+    <mxGraphModel dx="1500" dy="900" grid="1" gridSize="10" page="1" pageWidth="1500" pageHeight="900">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="red" value="Red Docker sd_net (proyecto reposync-evaluacion5)" style="rounded=1;fillColor=#ffffff;strokeColor=#94a3b8;dashed=1;verticalAlign=top;align=left;spacingLeft=15;spacingTop=10;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="220" y="90" width="1110" height="620" />
+        </mxCell>
+        <mxCell id="cliente" value="Cliente HTTP&#10;Windows o navegador" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f1f5f9;strokeColor=#475569;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="300" width="170" height="100" />
+        </mxCell>
+        <mxCell id="nginx" value="Nginx&#10;HTTP :80&#10;Host :8085" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dbeafe;strokeColor=#475569;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="300" width="170" height="100" />
+        </mxCell>
+        <mxCell id="api1" value="FastAPI api1&#10;HTTP :8000&#10;sin estado" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e0e7ff;strokeColor=#475569;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="480" y="150" width="180" height="100" />
+        </mxCell>
+        <mxCell id="api2" value="FastAPI api2&#10;HTTP :8000&#10;sin estado" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e0e7ff;strokeColor=#475569;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="480" y="450" width="180" height="100" />
+        </mxCell>
+        <mxCell id="grpc" value="RepoSync gRPC&#10;:50051 / Protobuf&#10;reglas del dominio" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dcfce7;strokeColor=#475569;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="790" y="140" width="200" height="110" />
+        </mxCell>
+        <mxCell id="rabbit" value="RabbitMQ&#10;AMQP :5672&#10;reposync.publicaciones" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffedd5;strokeColor=#475569;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="790" y="470" width="200" height="110" />
+        </mxCell>
+        <mxCell id="worker" value="Worker&#10;preparación de 8 s&#10;ACK tras persistir" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fef3c7;strokeColor=#475569;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1100" y="330" width="190" height="110" />
+        </mxCell>
+        <mxCell id="sqlite" value="Volumen reposync_data&#10;SQLite / WAL&#10;revisiones + IDs + tareas" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dcfce7;strokeColor=#475569;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1100" y="140" width="190" height="90" />
+        </mxCell>
+        <mxCell id="volrabbit" value="Volumen rabbit_data&#10;mensajes persistentes" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#ffedd5;strokeColor=#475569;fontColor=#0f172a;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1100" y="590" width="190" height="80" />
+        </mxCell>
+        <mxCell id="titulo" value="RepoSync · Evaluación 5 · REST, gRPC y RabbitMQ" style="text;html=0;align=left;fontSize=27;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="15" width="1300" height="50" />
+        </mxCell>
+        <mxCell id="nota" value="API pública: localhost:8085 · Consola RabbitMQ: localhost:15675 (lab / lab)&#10;Los puertos 8000, 50051 y 5672 son internos. Solo gRPC abre SQLite.&#10;Cliente contenedor opcional: perfil herramientas, misma red sd_net, únicamente HTTP hacia Nginx.&#10;Semántica: entrega al menos una vez; deduplicación persistente por ID; sin TTL en publicaciones." style="text;html=0;align=left;fontSize=17;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="240" y="735" width="1060" height="100" />
+        </mxCell>
+        <mxCell id="c-n" value="HTTP / JSON&#10;localhost:8085" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cliente" target="nginx">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n-a1" value="HTTP :8000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="nginx" target="api1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="450" y="330" />
+              <mxPoint x="450" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n-a2" value="HTTP :8000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="nginx" target="api2">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="450" y="370" />
+              <mxPoint x="450" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a1-g" value="gRPC :50051&#10;deadline 1,5 s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api1" target="grpc">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="a2-g" value="gRPC :50051&#10;consultas / resultados" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api2" target="grpc">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="710" y="470" />
+              <mxPoint x="710" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a1-r" value="AMQP :5672&#10;publisher confirm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api1" target="rabbit">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="600" y="290" />
+              <mxPoint x="755" y="290" />
+              <mxPoint x="755" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a2-r" value="AMQP :5672" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api2" target="rabbit">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="r-w" value="entrega / ACK manual&#10;prefetch = 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rabbit" target="worker">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1030" y="510" />
+              <mxPoint x="1030" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w-g" value="gRPC :50051&#10;ProcesarTarea" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="worker" target="grpc">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1040" y="350" />
+              <mxPoint x="1040" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g-s" value="transacción&#10;efecto + resultado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="grpc" target="sqlite">
+          <mxGeometry as="geometry" relative="1" y="-60" />
+        </mxCell>
+        <mxCell id="r-v" value="durable" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeWidth=2;fontSize=13;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rabbit" target="volrabbit">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="950" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

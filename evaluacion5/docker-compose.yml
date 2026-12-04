@@ -1,0 +1,113 @@
+name: reposync-evaluacion5
+
+x-app: &app
+  image: reposync-evaluacion5:local
+  build: .
+  networks: [sd_net]
+  restart: "no"
+
+x-entorno: &entorno
+  GRPC_HOST: grpc
+  GRPC_PORT: "50051"
+  GRPC_DEADLINE: "1.5"
+  PUBLICACION_TIMEOUT: "4"
+  RABBIT_HOST: rabbitmq
+  RABBIT_USER: lab
+  RABBIT_PASS: lab
+
+x-api: &api
+  <<: *app
+  command: uvicorn api:app --host 0.0.0.0 --port 8000
+  depends_on:
+    grpc: {condition: service_healthy}
+    rabbitmq: {condition: service_healthy}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/salud',timeout=2).close()"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+    start_period: 3s
+
+services:
+  grpc:
+    <<: *app
+    command: python servidor_grpc.py
+    environment:
+      GRPC_PORT: "50051"
+      BASE_DATOS: /datos/reposync.sqlite3
+    volumes: [reposync_data:/datos]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import grpc,servicio_pb2 as p,servicio_pb2_grpc as r; c=grpc.insecure_channel('127.0.0.1:50051'); r.RepoSyncStub(c).Clonar(p.ClonarSolicitud(repo='proyecto',rama='main'),timeout=2); c.close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: lab
+    ports: ["127.0.0.1:15675:15672"]
+    volumes: [rabbit_data:/var/lib/rabbitmq]
+    networks: [sd_net]
+    restart: "no"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+  api1:
+    <<: *api
+    environment:
+      <<: *entorno
+      REPLICA: api1
+
+  api2:
+    <<: *api
+    environment:
+      <<: *entorno
+      REPLICA: api2
+
+  worker:
+    <<: *app
+    command: python worker.py
+    environment:
+      <<: *entorno
+      TRABAJO_SEG: "8"
+    depends_on:
+      grpc: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  nginx:
+    image: nginx:1.28-alpine
+    volumes: [./nginx.conf:/etc/nginx/conf.d/default.conf:ro]
+    ports: ["8085:80"]
+    networks: [sd_net]
+    restart: "no"
+    depends_on:
+      api1: {condition: service_healthy}
+      api2: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/salud || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  cliente:
+    <<: *app
+    profiles: [herramientas]
+    environment:
+      API_URL: http://nginx
+    entrypoint: [python, cliente.py]
+
+networks:
+  sd_net:
+    driver: bridge
+
+volumes:
+  reposync_data:
+  rabbit_data:

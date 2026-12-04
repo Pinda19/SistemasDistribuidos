@@ -1,0 +1,248 @@
+services:
+  nombres:
+    build: .
+    command: python -m Pyro5.nameserver -n nombres -p 9090 -x
+    networks:
+    - sd_net
+  servidor:
+    build: .
+    command: python -u servidor_pyro.py
+    environment:
+      SERVIDOR_HOST: servidor
+      SERVIDOR_PUERTO: '9100'
+      NOMBRES_HOST: nombres
+      NOMBRES_PUERTO: '9090'
+      EQUIPO: ${EQUIPO:-pinda}
+      MODO: ${MODO:-single}
+      POR_VALOR: ${POR_VALOR:-0}
+      REREGISTRO: ${REREGISTRO:-0}
+    depends_on:
+    - nombres
+    networks:
+    - sd_net
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - from cliente_pyro import repositorio; p=repositorio(); p.clonar('proyecto','main');
+        p._pyroRelease()
+      interval: 3s
+      timeout: 5s
+      retries: 25
+  cliente:
+    build: .
+    command: sleep infinity
+    environment:
+      NOMBRES_HOST: nombres
+      NOMBRES_PUERTO: '9090'
+      EQUIPO: ${EQUIPO:-pinda}
+    depends_on:
+      servidor:
+        condition: service_healthy
+    volumes:
+    - ./evidencias:/evidencias
+    networks:
+    - sd_net
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    ports:
+    - 127.0.0.1:15672:15672
+    healthcheck:
+      test:
+      - CMD
+      - rabbitmq-diagnostics
+      - -q
+      - ping
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+    - sd_net
+    volumes:
+    - rabbit_data:/var/lib/rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: lab
+  procesador:
+    build:
+      context: .
+      dockerfile: Dockerfile.colas
+    command:
+    - python
+    - procesador.py
+    environment:
+      PREFETCH: ${PREFETCH:-1}
+      AUTO_ACK: ${AUTO_ACK:-0}
+      TRABAJO_SEG: ${TRABAJO_SEG:-3}
+      RABBIT_USUARIO: lab
+      RABBIT_CLAVE: lab
+      NOMBRES_HOST: nombres
+      NOMBRES_PUERTO: '9090'
+      EQUIPO: ${EQUIPO:-pinda}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      servidor:
+        condition: service_healthy
+    networks:
+    - sd_net
+  publicador:
+    build:
+      context: .
+      dockerfile: Dockerfile.colas
+    entrypoint:
+    - python
+    - publicador.py
+    environment:
+      PERSISTENTE: '1'
+      RABBIT_USUARIO: lab
+      RABBIT_CLAVE: lab
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    profiles:
+    - herramientas
+    networks:
+    - sd_net
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.colas
+    command:
+    - python
+    - worker.py
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+    - sd_net
+    environment:
+      RABBIT_USUARIO: lab
+      RABBIT_CLAVE: lab
+  master:
+    build:
+      context: .
+      dockerfile: Dockerfile.colas
+    entrypoint:
+    - python
+    - master.py
+    environment:
+      WORKERS_ESPERADOS: ${WORKERS_ESPERADOS:-0}
+      N: ${N:-5000000}
+      TROZOS: ${TROZOS:-40}
+      RABBIT_USUARIO: lab
+      RABBIT_CLAVE: lab
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    profiles:
+    - herramientas
+    networks:
+    - sd_net
+    volumes:
+    - ./mediciones:/app/mediciones
+  graficar:
+    build:
+      context: .
+      dockerfile: Dockerfile.colas
+    entrypoint:
+    - python
+    - graficar.py
+    volumes:
+    - ./mediciones:/app/mediciones
+    profiles:
+    - herramientas
+    networks:
+    - sd_net
+  evento:
+    build:
+      context: .
+      dockerfile: Dockerfile.colas
+    entrypoint:
+    - python
+    - evento.py
+    volumes:
+    - ./:/app
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    profiles:
+    - herramientas
+    networks:
+    - sd_net
+    environment:
+      RABBIT_USUARIO: lab
+      RABBIT_CLAVE: lab
+  suscriptor:
+    build:
+      context: .
+      dockerfile: Dockerfile.colas
+    command:
+    - python
+    - suscriptor.py
+    volumes:
+    - ./:/app
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    profiles:
+    - herramientas
+    networks:
+    - sd_net
+    environment:
+      RABBIT_USUARIO: lab
+      RABBIT_CLAVE: lab
+  sensor:
+    build:
+      context: .
+      dockerfile: Dockerfile.colas
+    entrypoint:
+    - python
+    - sensor.py
+    environment:
+      HZ: ${HZ:-20}
+      DURACION: ${DURACION:-30}
+      RABBIT_USUARIO: lab
+      RABBIT_CLAVE: lab
+      CLAVE: reposync.carga.validaciones
+      EXCHANGE: telemetria
+      PERSISTENTE: '0'
+    volumes:
+    - ./:/app
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    profiles:
+    - herramientas
+    networks:
+    - sd_net
+  monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile.colas
+    command:
+    - python
+    - monitor.py
+    environment:
+      ESCENARIO: ${ESCENARIO:-base}
+      FRESCURA_MS: ${FRESCURA_MS:-0}
+      RABBIT_USUARIO: lab
+      RABBIT_CLAVE: lab
+      CLAVES: reposync.carga.*
+      EXCHANGE: telemetria
+    volumes:
+    - ./:/app
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: on-failure
+    networks:
+    - sd_net
+networks:
+  sd_net:
+    driver: bridge
+name: semana14
+volumes:
+  rabbit_data: {}
