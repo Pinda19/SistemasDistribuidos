@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.sqlite3*
+servicio_pb2.py
+servicio_pb2_grpc.py
+evidencias/*
+!evidencias/preparacion_local.txt
+*.sqlite3.lock

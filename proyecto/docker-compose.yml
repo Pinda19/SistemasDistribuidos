@@ -1,0 +1,192 @@
+name: reposync-semana16
+
+x-app: &app
+  image: reposync-semana16:local
+  build: .
+  networks: [sd_net]
+  restart: "no"
+
+x-entorno: &entorno
+  GRPC_HOST: grpc
+  GRPC_PORT: "50051"
+  GRPC_DEADLINE: "4"
+  RABBIT_HOST: rabbitmq
+  RABBIT_USER: lab
+  RABBIT_PASS: lab
+
+x-api: &api
+  <<: *app
+  command: uvicorn api:app --host 0.0.0.0 --port 8000
+  depends_on:
+    grpc: {condition: service_healthy}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/salud',timeout=2).close()"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+    start_period: 3s
+
+services:
+  nombres:
+    <<: *app
+    command: python -m Pyro5.nameserver -n 0.0.0.0 -p 9090
+    healthcheck:
+      test: ["CMD", "python", "-c", "import Pyro5.api; Pyro5.api.locate_ns(host='127.0.0.1',port=9090).ping()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  coordinacion:
+    <<: *app
+    command: python coordinacion_pyro.py
+    environment:
+      NODO_HOST: coordinacion
+      ARRIENDO: "${ARRIENDO:-3}"
+    volumes: [tokens_data:/datos]
+    depends_on:
+      nombres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from nombres_pyro import proxy; proxy('coordinador').estado()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  grpc:
+    <<: *app
+    command: python servidor_grpc.py
+    environment:
+      GRPC_PORT: "50051"
+      BASE_DATOS: /datos/reposync.sqlite3
+      NODO_HOST: grpc
+    depends_on:
+      coordinacion: {condition: service_healthy}
+      validador: {condition: service_healthy}
+    volumes: [reposync_data:/datos]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import grpc,servicio_pb2 as p,servicio_pb2_grpc as r; c=grpc.insecure_channel('127.0.0.1:50051'); r.RepoSyncStub(c).Clonar(p.ClonarSolicitud(repo='proyecto',rama='main'),timeout=2); c.close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: lab
+    ports: ["127.0.0.1:${PUERTO_RABBIT:-15685}:15672"]
+    volumes: [rabbit_data:/var/lib/rabbitmq]
+    networks: [sd_net]
+    restart: "no"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+  api1:
+    <<: *api
+    environment:
+      <<: *entorno
+      REPLICA: api1
+
+  api2:
+    <<: *api
+    environment:
+      <<: *entorno
+      REPLICA: api2
+
+  worker:
+    <<: *app
+    command: python worker.py
+    environment:
+      <<: *entorno
+      TRABAJO_SEG: "${TRABAJO_SEG:-2}"
+      ACK_DEMORA: "${ACK_DEMORA:-0}"
+    depends_on:
+      grpc: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  validador:
+    <<: *app
+    command: python validador_pyro.py
+    environment:
+      ROL: validador
+      NODO_HOST: validador
+      VALIDADOR_DB: /datos/validador.sqlite3
+      PARTICIPANTE_PORT: "8090"
+    volumes: [validador_data:/datos]
+    depends_on:
+      nombres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from nombres_pyro import proxy; proxy('validador').validar('proyecto','main','salud')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  relay:
+    <<: *app
+    command: python relay.py
+    environment:
+      <<: *entorno
+      PAUSA_CONFIRMAR: "${PAUSA_CONFIRMAR:-0}"
+    depends_on:
+      grpc: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  cliente_pyro:
+    <<: *app
+    profiles: [herramientas]
+    entrypoint: [python, comprobar.py]
+
+  coordinador:
+    <<: *app
+    entrypoint: [python, coordinador.py]
+    environment:
+      REPOSITORIO_URL: http://grpc:8090
+      VALIDADOR_URL: http://validador:8090
+    volumes: [coordinador_data:/datos]
+    profiles: [herramientas]
+
+  ver:
+    <<: *app
+    entrypoint: [python, ver.py]
+    environment:
+      REPOSITORIO_URL: http://grpc:8090
+      VALIDADOR_URL: http://validador:8090
+    profiles: [herramientas]
+
+  nginx:
+    image: nginx:1.28-alpine
+    volumes: [./nginx.conf:/etc/nginx/conf.d/default.conf:ro]
+    ports: ["${PUERTO_HTTP:-8086}:80"]
+    networks: [sd_net]
+    restart: "no"
+    depends_on:
+      api1: {condition: service_healthy}
+      api2: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/salud || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  cliente:
+    <<: *app
+    profiles: [herramientas]
+    environment:
+      API_URL: http://nginx
+    entrypoint: [python, cliente.py]
+
+networks:
+  sd_net:
+    driver: bridge
+
+volumes:
+  reposync_data:
+  rabbit_data:
+  validador_data:
+  coordinador_data:
+  tokens_data:

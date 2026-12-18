@@ -80,3 +80,9 @@ metadatos de revisiones y validaciones de laboratorio.
 
 **Aprobación docente:** pendiente. **Fecha:** pendiente.
 **Observaciones del docente:** pendiente.
+
+## 8. Actualización de implementación — semana 16
+
+El alcance histórico anterior se conserva. La implementación integra los siguientes cambios: gRPC aloja el repositorio Pyro, el nodo Validador está separado, se incluye el directorio Pyro, dos workers de RabbitMQ, outbox, persistencia y coordinación centralizada por rama con arriendo y cerca. El coordinador de transacciones de la semana 15 y el de permisos son servicios conceptualmente distintos. `README.md` y `arquitectura.drawio` describen el estado implementado.
+
+La cola ejecuta publicaciones diferidas con validación remota previa al cambio de HEAD, no una tarea independiente emitida automáticamente tras cada push. Las validaciones distribuidas de revisiones existentes siguen disponibles mediante 2PC/Saga. El ciclo de CambioEnCurso exige confirmación o cancelación explícita; la expiración automática queda fuera de esta versión. La prueba Docker y la aprobación del alcance quedan pendientes de comprobación.

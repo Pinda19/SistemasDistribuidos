@@ -1,0 +1,119 @@
+# Laboratorio N°7 · Coordinación entre nodos (semana 16)
+# Parte A (perfil exclusion)  nombres, cliente, coordinador, recurso, worker_1..3
+# Parte B (perfil lider)      nombres, cliente, nodo1..3
+# El perfil activo se elige en .env con COMPOSE_PROFILES.
+name: semana16
+
+x-base: &base
+  image: reposync-lab16:local
+  build: .
+  init: true
+  env_file: .env
+  environment: &config
+    VECES: ${VECES:-20}
+    PAUSA: ${PAUSA:-0.05}
+    SIN_LOCK: ${SIN_LOCK:-0}
+    CERCA: ${CERCA:-0}
+    ARRIENDO: ${ARRIENDO:-3}
+    CONGELAR_SEG: ${CONGELAR_SEG:-8}
+  networks: [sd_net]
+
+services:
+  nombres:
+    <<: *base
+    hostname: nombres
+    command: ["python", "-m", "Pyro5.nameserver", "-n", "0.0.0.0", "-p", "9090"]
+
+  cliente:
+    <<: *base
+    hostname: cliente
+    environment:
+      <<: *config
+      NODO_HOST: cliente
+    command: ["sleep", "infinity"]
+
+  # ------------------------------------------------------------ Parte A
+  coordinador:
+    <<: *base
+    profiles: [exclusion]
+    hostname: coordinador
+    environment:
+      <<: *config
+      NODO_HOST: coordinador
+      ARCHIVO_TOKEN: /datos/token_coordinador.txt
+    volumes: [tokens:/datos]
+    command: ["python", "coordinador.py"]
+
+  recurso:
+    <<: *base
+    profiles: [exclusion]
+    hostname: recurso
+    environment:
+      <<: *config
+      NODO_HOST: recurso
+    command: ["python", "recurso.py"]
+
+  worker_1:
+    <<: *base
+    profiles: [exclusion]
+    environment:
+      <<: *config
+      NOMBRE: worker_1
+      CONGELAR_EN: ${CONGELAR_EN:-0}
+    command: ["python", "worker.py"]
+
+  worker_2:
+    <<: *base
+    profiles: [exclusion]
+    environment:
+      <<: *config
+      NOMBRE: worker_2
+      CONGELAR_EN: "0"
+    command: ["python", "worker.py"]
+
+  worker_3:
+    <<: *base
+    profiles: [exclusion]
+    environment:
+      <<: *config
+      NOMBRE: worker_3
+      CONGELAR_EN: "0"
+    command: ["python", "worker.py"]
+
+  # ------------------------------------------------------------ Parte B
+  nodo1:
+    <<: *base
+    profiles: [lider]
+    hostname: nodo1
+    environment:
+      <<: *config
+      NODO_HOST: nodo1
+      MI_ID: "1"
+    command: ["python", "nodo_bully.py"]
+
+  nodo2:
+    <<: *base
+    profiles: [lider]
+    hostname: nodo2
+    environment:
+      <<: *config
+      NODO_HOST: nodo2
+      MI_ID: "2"
+    command: ["python", "nodo_bully.py"]
+
+  nodo3:
+    <<: *base
+    profiles: [lider]
+    hostname: nodo3
+    environment:
+      <<: *config
+      NODO_HOST: nodo3
+      MI_ID: "3"
+    command: ["python", "nodo_bully.py"]
+
+networks:
+  sd_net:
+    driver: bridge
+
+volumes:
+  tokens:
